@@ -26,6 +26,7 @@ export function CarouselAdSwipeOverlay({
       if (disabled) return;
       if (!e.isPrimary) return;
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.stopPropagation();
       const swipeAllowed = !isCarouselSwipeInteractiveTarget(e.target);
       startRef.current = { x: e.clientX, y: e.clientY, swipeAllowed };
       if (swipeAllowed) {
@@ -41,6 +42,7 @@ export function CarouselAdSwipeOverlay({
 
   const onPointerUp = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
+      e.stopPropagation();
       try {
         e.currentTarget.releasePointerCapture(e.pointerId);
       } catch {
@@ -67,7 +69,7 @@ export function CarouselAdSwipeOverlay({
 
   return (
     <div
-      className="absolute inset-0 z-20 touch-pan-x"
+      className="absolute inset-x-0 bottom-[4.5rem] top-[14%] z-[45] touch-none"
       aria-hidden
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
